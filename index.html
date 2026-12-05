@@ -3,9 +3,398 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umef</title>
+    <meta name="theme-color" content="#f7f5ef">
+    <meta name="description" content="UMEF, une table de quartier où les produits de saison et la cuisine généreuse sont à l'honneur.">
+    <title>UMEF — La table du quartier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #20352b;
+        --muted: #68756c;
+        --cream: #f7f5ef;
+        --paper: #fffefa;
+        --green: #355b42;
+        --orange: #d97747;
+        --line: #e7e5dc;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+
+      .container {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .topbar {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: .12em;
+      }
+
+      .brand span { color: var(--orange); }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        color: #48584e;
+        font-size: 14px;
+      }
+
+      .nav-links a:hover { color: var(--orange); }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 1px solid var(--green);
+        border-radius: 4px;
+        background: var(--green);
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background .2s ease, transform .2s ease;
+      }
+
+      .button:hover { background: #294733; transform: translateY(-1px); }
+      .button-outline { background: transparent; color: var(--green); }
+      .button-outline:hover { background: var(--green); color: white; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        align-items: center;
+        gap: 56px;
+        padding-block: 64px 76px;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: var(--orange);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      h1, h2, h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        line-height: 1.12;
+      }
+
+      h1 {
+        max-width: 530px;
+        margin-bottom: 20px;
+        font-size: clamp(44px, 5.2vw, 68px);
+        letter-spacing: -.035em;
+      }
+
+      .hero-copy {
+        max-width: 440px;
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .hero-note strong { color: var(--ink); }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #6b9b65; }
+
+      .hero-image-wrap { position: relative; }
+
+      .hero-image {
+        width: 100%;
+        height: 490px;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+
+      .image-caption {
+        position: absolute;
+        right: -16px;
+        bottom: 24px;
+        max-width: 190px;
+        padding: 15px 18px;
+        border-radius: 4px;
+        background: var(--paper);
+        box-shadow: 0 12px 32px #1c30201c;
+        font-size: 13px;
+      }
+
+      .image-caption strong { display: block; margin-bottom: 3px; }
+      .image-caption span { color: var(--muted); }
+
+      .menu-section {
+        padding: 76px 0 84px;
+        background: var(--paper);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 0;
+        font-size: clamp(34px, 4vw, 46px);
+      }
+
+      .section-heading > p {
+        max-width: 360px;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .dishes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .dish {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: white;
+      }
+
+      .dish img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform .35s ease;
+      }
+
+      .dish:hover img { transform: scale(1.035); }
+      .dish-info { padding: 20px; }
+
+      .dish-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .dish-title h3 { margin-bottom: 0; font-size: 21px; }
+      .price { color: var(--orange); font-weight: 700; white-space: nowrap; }
+      .dish-info p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 64px;
+        padding-block: 84px;
+      }
+
+      .about img {
+        width: 100%;
+        height: 360px;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+
+      .about h2 {
+        margin-bottom: 18px;
+        font-size: clamp(34px, 4vw, 46px);
+      }
+
+      .about p:not(.eyebrow) { color: var(--muted); }
+      .about .button { margin-top: 10px; }
+
+      .visit {
+        padding: 58px 0;
+        background: #e9eee6;
+      }
+
+      .visit-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .visit h2 { margin-bottom: 8px; font-size: 36px; }
+      .visit p { margin-bottom: 0; color: var(--muted); }
+      .visit-details { display: flex; gap: 48px; }
+      .visit-details strong { display: block; margin-bottom: 5px; font-size: 13px; }
+      .visit-details span { color: var(--muted); font-size: 13px; }
+
+      footer { padding: 24px 0; background: var(--ink); color: #e9eee6; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; }
+      .footer-inner p { margin: 0; color: #c1ccc3; }
+      .footer-brand { font-family: "Playfair Display", serif; font-size: 18px; letter-spacing: .12em; }
+
+      @media (max-width: 760px) {
+        .container { width: min(100% - 36px, 560px); }
+        .topbar { padding: 14px 0; }
+        .nav-links { gap: 16px; }
+        .nav-links a:not(.button) { display: none; }
+        .nav-links .button { min-height: 42px; padding-inline: 14px; }
+        .brand { font-size: 26px; }
+        .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 48px 60px; }
+        .hero-image { height: min(68vw, 390px); }
+        .image-caption { right: 10px; }
+        .section-heading { align-items: start; flex-direction: column; }
+        .dishes { grid-template-columns: 1fr; }
+        .dish img { height: 240px; }
+        .about { grid-template-columns: 1fr; gap: 32px; padding-block: 64px; }
+        .about img { height: 290px; }
+        .visit-inner { align-items: start; flex-direction: column; }
+        .visit-details { flex-wrap: wrap; gap: 22px 40px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
   </head>
   <body>
-    <h1>Bienvenue sur Umef</h1>
+    <header class="topbar">
+      <nav class="nav container" aria-label="Navigation principale">
+        <a class="brand" href="#" aria-label="UMEF, accueil">UMEF<span>.</span></a>
+        <div class="nav-links">
+          <a href="#carte">La carte</a>
+          <a href="#histoire">Notre histoire</a>
+          <a class="button" href="#visite">Réserver une table</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Une cuisine de saison, tout simplement</p>
+          <h1 id="hero-title">Le goût des bonnes choses.</h1>
+          <p class="hero-copy">Une table chaleureuse, des produits choisis avec soin et des assiettes qui célèbrent les saisons. Bienvenue chez UMEF.</p>
+          <div class="hero-actions">
+            <a class="button" href="#carte">Découvrir la carte</a>
+            <a class="button button-outline" href="#visite">Nous trouver</a>
+          </div>
+          <div class="hero-note"><span class="dot" aria-hidden="true"></span><span><strong>Ouvert aujourd'hui</strong> · Cuisine maison & produits frais</span></div>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Salle de restaurant chaleureuse et lumineuse" fetchpriority="high">
+          <div class="image-caption"><strong>Une belle table vous attend</strong><span>Du bon, du frais, du fait maison.</span></div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="carte" aria-labelledby="menu-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">À table</p>
+              <h2 id="menu-title">Nos coups de cœur</h2>
+            </div>
+            <p>Une carte courte, inspirée par le marché et préparée chaque jour avec amour.</p>
+          </div>
+          <div class="dishes">
+            <article class="dish">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Salade fraîche aux légumes de saison" loading="lazy">
+              <div class="dish-info">
+                <div class="dish-title"><h3>Le jardin du jour</h3><span class="price">14 €</span></div>
+                <p>Légumes de saison, herbes fraîches, vinaigrette maison.</p>
+              </div>
+            </article>
+            <article class="dish">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Plat généreux cuisiné avec des ingrédients frais" loading="lazy">
+              <div class="dish-info">
+                <div class="dish-title"><h3>La belle assiette</h3><span class="price">19 €</span></div>
+                <p>La suggestion du chef, mijotée doucement et servie généreusement.</p>
+              </div>
+            </article>
+            <article class="dish">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Bowl coloré de légumes frais" loading="lazy">
+              <div class="dish-info">
+                <div class="dish-title"><h3>Le bol généreux</h3><span class="price">16 €</span></div>
+                <p>Céréales, légumes rôtis, graines croquantes et sauce du moment.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about container" id="histoire" aria-labelledby="about-title">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Un repas convivial partagé autour d'une table" loading="lazy">
+        <div>
+          <p class="eyebrow">L'esprit UMEF</p>
+          <h2 id="about-title">Comme à la maison, en un peu mieux.</h2>
+          <p>UMEF, c'est l'envie de bien manger et de prendre le temps. Nous cuisinons au fil des saisons, avec des ingrédients simples et des producteurs qui nous ressemblent.</p>
+          <p>Installez-vous, retrouvez vos proches et laissez-nous prendre soin du reste.</p>
+          <a class="button button-outline" href="#visite">Venez nous rencontrer</a>
+        </div>
+      </section>
+
+      <section class="visit" id="visite" aria-labelledby="visit-title">
+        <div class="visit-inner container">
+          <div>
+            <p class="eyebrow">On vous garde une place ?</p>
+            <h2 id="visit-title">À bientôt chez UMEF.</h2>
+            <p>Pour réserver, appelez-nous ou passez nous voir.</p>
+          </div>
+          <div class="visit-details">
+            <div><strong>HORAIRES</strong><span>Mar–Dim · 12h–14h<br>Mar–Sam · 19h–22h</span></div>
+            <div><strong>NOUS JOINDRE</strong><span><a href="tel:+33123456789">01 23 45 67 89</a><br>12 rue des Gourmands, Paris</span></div>
+          </div>
+          <a class="button" href="tel:+33123456789">Réserver</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner container">
+        <a class="footer-brand" href="#" aria-label="UMEF, accueil">UMEF.</a>
+        <p>Une bonne table, de bons moments. © 2026 UMEF</p>
+      </div>
+    </footer>
   </body>
 </html>
